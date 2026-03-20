@@ -58,6 +58,13 @@ class _MyHomePageState extends State<MyHomePage> {
     ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
 
+  void confirmAction(){
+    FirebaseAuth.instance.currentUser!.sendEmailVerification();
+    message = "Verification email sent";
+    snackBar = SnackBar(content: Text(message));
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -82,6 +89,7 @@ class _MyHomePageState extends State<MyHomePage> {
               textAlign: TextAlign.center,
             ),
             TextButton(onPressed: loginAction, child: Text("Login")),
+            TextButton(onPressed: confirmAction, child: Text("Confirm your email")),
           ],
         ),
       ),
